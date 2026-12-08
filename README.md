@@ -4,7 +4,7 @@ Publisher: Splunk <br>
 Connector Version: 2.0.11 <br>
 Product Vendor: DShield <br>
 Product Name: DShield <br>
-Minimum Product Version: 5.1.0
+Minimum Product Version: 7.0.0
 
 This app implements investigative action that queries the DShield web API
 
@@ -18,15 +18,18 @@ VARIABLE | REQUIRED | TYPE | DESCRIPTION
 
 ### Supported Actions
 
-[test connectivity](#action-test-connectivity) - Validate the asset configuration for connectivity <br>
-[lookup ip](#action-lookup-ip) - Get IP info from DShield
+[test connectivity](#action-test-connectivity) - test connectivity <br>
+[lookup ip](#action-lookup-ip) - Get IP info from DShield <br>
+[make request](#action-make-request) - Make an unauthenticated GET request to a DShield API endpoint.
 
 ## action: 'test connectivity'
 
-Validate the asset configuration for connectivity
+test connectivity
 
 Type: **test** <br>
 Read only: **True**
+
+Basic test for app.
 
 #### Action Parameters
 
@@ -34,7 +37,12 @@ No parameters are required for this action
 
 #### Action Output
 
-No Output
+DATA PATH | TYPE | CONTAINS | EXAMPLE VALUES
+--------- | ---- | -------- | --------------
+action_result.status | string | | success failure |
+action_result.message | string | | |
+summary.total_objects | numeric | | 1 |
+summary.total_objects_successful | numeric | | 1 |
 
 ## action: 'lookup ip'
 
@@ -55,8 +63,9 @@ PARAMETER | REQUIRED | DESCRIPTION | TYPE | CONTAINS
 
 DATA PATH | TYPE | CONTAINS | EXAMPLE VALUES
 --------- | ---- | -------- | --------------
-action_result.status | string | | success failed |
-action_result.parameter.ip | string | `ip` `ipv6` | 8.8.8.8 |
+action_result.status | string | | success failure |
+action_result.message | string | | |
+action_result.parameter.ip | string | `ip` `ipv6` | |
 action_result.data.\*.alexa.domains | numeric | `domain` | |
 action_result.data.\*.alexa.firstseen | string | | |
 action_result.data.\*.alexa.hostname | string | `host name` | |
@@ -69,29 +78,102 @@ action_result.data.\*.asname | string | | |
 action_result.data.\*.assize | numeric | | |
 action_result.data.\*.attacks | numeric | | |
 action_result.data.\*.cloud | string | | |
+action_result.data.\*.clouddetails | string | | |
 action_result.data.\*.comment | string | | |
 action_result.data.\*.count | numeric | | |
 action_result.data.\*.maxdate | string | | |
-action_result.data.\*.maxrisk | string | | |
+action_result.data.\*.maxrisk | numeric | | |
 action_result.data.\*.mindate | string | | |
 action_result.data.\*.network | string | | |
 action_result.data.\*.number | string | `ip` `ipv6` | |
-action_result.data.\*.threatfeeds.\*.firstseen | string | | |
-action_result.data.\*.threatfeeds.\*.lastseen | string | | |
+action_result.data.\*.threatfeeds.blocklistde110.firstseen | string | | |
+action_result.data.\*.threatfeeds.blocklistde110.lastseen | string | | |
+action_result.data.\*.threatfeeds.blocklistde143.firstseen | string | | |
+action_result.data.\*.threatfeeds.blocklistde143.lastseen | string | | |
+action_result.data.\*.threatfeeds.blocklistde25.firstseen | string | | |
+action_result.data.\*.threatfeeds.blocklistde25.lastseen | string | | |
+action_result.data.\*.threatfeeds.blocklistde443.firstseen | string | | |
+action_result.data.\*.threatfeeds.blocklistde443.lastseen | string | | |
+action_result.data.\*.threatfeeds.blocklistde80.firstseen | string | | |
+action_result.data.\*.threatfeeds.blocklistde80.lastseen | string | | |
+action_result.data.\*.threatfeeds.blocklistde993.firstseen | string | | |
+action_result.data.\*.threatfeeds.blocklistde993.lastseen | string | | |
+action_result.data.\*.threatfeeds.blocklistdeapache.firstseen | string | | |
+action_result.data.\*.threatfeeds.blocklistdeapache.lastseen | string | | |
+action_result.data.\*.threatfeeds.blocklistdeasterisk.firstseen | string | | |
+action_result.data.\*.threatfeeds.blocklistdeasterisk.lastseen | string | | |
+action_result.data.\*.threatfeeds.blocklistdecourierimap.firstseen | string | | |
+action_result.data.\*.threatfeeds.blocklistdecourierimap.lastseen | string | | |
+action_result.data.\*.threatfeeds.ciarmy.firstseen | string | | |
+action_result.data.\*.threatfeeds.ciarmy.lastseen | string | | |
 action_result.data.\*.threatfeeds.forumspam.firstseen | string | | |
 action_result.data.\*.threatfeeds.forumspam.lastseen | string | | |
+action_result.data.\*.threatfeeds.mastodon.firstseen | string | | |
+action_result.data.\*.threatfeeds.mastodon.lastseen | string | | |
 action_result.data.\*.threatfeeds.matsnu.firstseen | string | | |
 action_result.data.\*.threatfeeds.matsnu.lastseen | string | | |
 action_result.data.\*.threatfeeds.miner.firstseen | string | | |
 action_result.data.\*.threatfeeds.miner.lastseen | string | | |
+action_result.data.\*.threatfeeds.myip.firstseen | string | | |
+action_result.data.\*.threatfeeds.myip.lastseen | string | | |
+action_result.data.\*.threatfeeds.openbl_smtp.firstseen | string | | |
+action_result.data.\*.threatfeeds.openbl_smtp.lastseen | string | | |
+action_result.data.\*.threatfeeds.openresolver.firstseen | string | | |
+action_result.data.\*.threatfeeds.openresolver.lastseen | string | | |
+action_result.data.\*.threatfeeds.qrator.firstseen | string | | |
+action_result.data.\*.threatfeeds.qrator.lastseen | string | | |
+action_result.data.\*.threatfeeds.shodan.firstseen | string | | |
+action_result.data.\*.threatfeeds.shodan.lastseen | string | | |
+action_result.data.\*.threatfeeds.threatview.firstseen | string | | |
+action_result.data.\*.threatfeeds.threatview.lastseen | string | | |
+action_result.data.\*.threatfeeds.webiron.firstseen | string | | |
+action_result.data.\*.threatfeeds.webiron.lastseen | string | | |
 action_result.data.\*.updated | string | | |
-action_result.summary.attacks | numeric | | 23 |
 action_result.summary.count | numeric | | 132 |
-action_result.summary.maxdate | string | | 2020-12-19 |
+action_result.summary.attacks | numeric | | 23 |
 action_result.summary.mindate | string | | 2020-12-19 |
-action_result.message | string | | Attacks: 23, Count: 132, Maxdate: 2020-12-19, Mindate: 2020-12-19 |
-summary.total_objects | numeric | | |
-summary.total_objects_successful | numeric | | |
+action_result.summary.maxdate | string | | 2020-12-19 |
+summary.total_objects | numeric | | 1 |
+summary.total_objects_successful | numeric | | 1 |
+
+## action: 'make request'
+
+Make an unauthenticated GET request to a DShield API endpoint.
+
+Type: **generic** <br>
+Read only: **True**
+
+Sends a GET request to the public DShield API. Check status_code to determine whether DShield accepted the request. The action returns the HTTP status and response body even for HTTP error responses.
+
+#### Action Parameters
+
+PARAMETER | REQUIRED | DESCRIPTION | TYPE | CONTAINS
+--------- | -------- | ----------- | ---- | --------
+**http_method** | optional | HTTP method to use. DShield API requests use GET. | string | |
+**endpoint** | required | Relative path under the DShield API, such as 'ipdetails/8.8.8.8' or 'intelfeed'. Do not include the API base URL or query string. | string | |
+**headers** | optional | The headers to send with the request (JSON object). An example is {'Content-Type': 'application/json'} | string | |
+**query_parameters** | optional | Optional query parameters as a JSON object or query string. Use 'json' to request JSON output when supported by the endpoint. | string | |
+**body** | optional | Leave empty. This action only sends GET requests. | string | |
+**timeout** | optional | The timeout for the request in seconds. | numeric | |
+**verify_ssl** | optional | Certificate verification is required for the public DShield API. | boolean | |
+
+#### Action Output
+
+DATA PATH | TYPE | CONTAINS | EXAMPLE VALUES
+--------- | ---- | -------- | --------------
+action_result.status | string | | success failure |
+action_result.message | string | | |
+action_result.parameter.http_method | string | | |
+action_result.parameter.endpoint | string | | |
+action_result.parameter.headers | string | | |
+action_result.parameter.query_parameters | string | | |
+action_result.parameter.body | string | | |
+action_result.parameter.timeout | numeric | | |
+action_result.parameter.verify_ssl | boolean | | |
+action_result.data.\*.status_code | numeric | | 200 404 500 |
+action_result.data.\*.response_body | string | | {"key": "value"} |
+summary.total_objects | numeric | | 1 |
+summary.total_objects_successful | numeric | | 1 |
 
 ______________________________________________________________________
 
