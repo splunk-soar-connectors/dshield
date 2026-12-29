@@ -15,7 +15,6 @@ import json
 from urllib.parse import quote
 
 import httpx2
-
 from soar_sdk.exceptions import ActionFailure
 
 from .consts import API_URL, DEFAULT_TIMEOUT
