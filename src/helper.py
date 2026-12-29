@@ -50,9 +50,7 @@ def lookup_ip(ip: str) -> dict:
     try:
         data = response.json()
     except ValueError as exc:
-        raise ActionFailure(
-            f"DShield returned invalid JSON (HTTP {response.status_code})"
-        ) from exc
+        raise ActionFailure(f"DShield returned invalid JSON (HTTP {response.status_code})") from exc
 
     if not isinstance(data, dict):
         raise ActionFailure(
@@ -60,7 +58,5 @@ def lookup_ip(ip: str) -> dict:
         )
     if response.status_code != 200 or data.get("errors"):
         detail = json.dumps(data)[:500]
-        raise ActionFailure(
-            f"API failed, Status code: {response.status_code}, Detail: {detail}"
-        )
+        raise ActionFailure(f"API failed, Status code: {response.status_code}, Detail: {detail}")
     return data

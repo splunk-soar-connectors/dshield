@@ -99,12 +99,8 @@ class LookupIpOutput(ActionOutput):
 class LookupIpSummary(ActionOutput):
     count: int | None = OutputField(column_name="Count", example_values=[132])
     attacks: int | None = OutputField(column_name="Attacks", example_values=[23])
-    mindate: str | None = OutputField(
-        column_name="Min Date", example_values=["2020-12-19"]
-    )
-    maxdate: str | None = OutputField(
-        column_name="Max Date", example_values=["2020-12-19"]
-    )
+    mindate: str | None = OutputField(column_name="Min Date", example_values=["2020-12-19"])
+    maxdate: str | None = OutputField(column_name="Max Date", example_values=["2020-12-19"])
 
 
 def lookup_ip(
